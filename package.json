@@ -1,0 +1,40 @@
+{
+  "name": "test-superagent-api-request-poc",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "logger": "ts-node src/unittests/test_logger.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Malconb/test-superagent-api-request-poc.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Malconb/test-superagent-api-request-poc/issues"
+  },
+  "homepage": "https://github.com/Malconb/test-superagent-api-request-poc#readme",
+  "dependencies": {
+    "@types/winston": "^2.4.4",
+    "dotenv": "^17.2.3",
+    "superagent": "^10.2.3",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@types/nock": "^10.0.3",
+    "@types/node": "^24.10.2",
+    "@types/superagent": "^8.1.9",
+    "nock": "^14.0.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  }
+}
