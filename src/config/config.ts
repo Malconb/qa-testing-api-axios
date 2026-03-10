@@ -1,6 +1,7 @@
-import dotenv from "dotenv";
+const dotenv = require("dotenv");
 dotenv.config();
 
-export const config = {
+module.exports = {
     apiBaseUrl: process.env.API_URL || "http://localhost:9091",
-}
+    timeout: parseInt(process.env.TIMEOUT || "10000"),
+};

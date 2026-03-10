@@ -1,7 +1,7 @@
 
-import { ApiService } from "./services/api.service";
+import { ApiService } from "./services/apiService";
 import { HttpClient } from "./services/httpClient";
-import getLogger from "./utils/logger";
+const getLogger = require("./utils/logger");
 
 const logger = getLogger();
 
@@ -10,18 +10,18 @@ async function main() {
     const http = new HttpClient();
     const api = new ApiService(http);
 
-    try{
-        const jobData = await api.getJob();
-        logger.info(`Response from /job: ${jobData}`);
-        console.log("Response from /job", jobData);
-        //const jobData = await api.postJob();
-        // logger.info();
-        //const jobData = await api.deleteJob();
-        //logger.info(`Response from /job: ${jobData}`);
+    try {
+        logger.info("Starting API automation framework...");
+        
+        const jobData = await api.getJob(1);
+        logger.info(`Job data: ${JSON.stringify(jobData)}`);
+        console.log("Job data:", jobData);
+        
     } catch (err) {
-        console.error("Error: ", err);
+        console.error("Error:", err);
         logger.error(`Error: ${err}`);  
     }
+    
     const end = Date.now();
     logger.info(`Execution time: ${end - start} ms`);
 }
